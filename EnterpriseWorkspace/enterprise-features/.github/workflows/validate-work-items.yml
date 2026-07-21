@@ -1,0 +1,32 @@
+name: validate-work-items
+
+# Fails the build if any features/*/work-items.yaml is malformed or
+# logically broken, so a bad handoff contract never reaches an orchestrator
+# or a Developer Agent.
+on:
+  push:
+    paths:
+      - "features/**/work-items.yaml"
+      - "schemas/work-items.schema.json"
+      - "scripts/validate-work-items.py"
+      - ".github/workflows/validate-work-items.yml"
+  pull_request:
+    paths:
+      - "features/**/work-items.yaml"
+      - "schemas/work-items.schema.json"
+      - "scripts/validate-work-items.py"
+      - ".github/workflows/validate-work-items.yml"
+  workflow_dispatch:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: pip install pyyaml jsonschema
+      - name: Validate work-items handoff contracts
+        run: python scripts/validate-work-items.py

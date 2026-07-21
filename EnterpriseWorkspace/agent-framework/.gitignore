@@ -1,0 +1,6 @@
+.agent-runtime/
+
+.vs/
+.vscode/
+*.user
+Thumbs.db

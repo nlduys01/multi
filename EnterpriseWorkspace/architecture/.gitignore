@@ -1,0 +1,7 @@
+# Agent runtime / working-memory state must never be committed here.
+.agent-runtime/
+
+.vs/
+.vscode/
+*.user
+Thumbs.db

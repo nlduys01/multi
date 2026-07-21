@@ -1,0 +1,24 @@
+{
+  "folders": [
+    { "name": "enterprise-features", "path": "enterprise-features" },
+    { "name": "agent-framework", "path": "agent-framework" },
+    { "name": "architecture", "path": "architecture" },
+    { "name": "CustomerPortal", "path": "solutions/CustomerPortal" },
+    { "name": "CustomerApi", "path": "solutions/CustomerApi" },
+    { "name": "NotificationService", "path": "solutions/NotificationService" }
+  ],
+  "settings": {
+    "files.exclude": {
+      "**/.agent-runtime": true
+    },
+    "search.exclude": {
+      "**/.agent-runtime": true
+    }
+  },
+  "extensions": {
+    "recommendations": [
+      "GitHub.copilot",
+      "GitHub.copilot-chat"
+    ]
+  }
+}

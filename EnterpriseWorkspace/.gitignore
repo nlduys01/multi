@@ -1,0 +1,7 @@
+# This workspace root is not itself intended to be a Git repository — each
+# subfolder (enterprise-features, agent-framework, architecture, and each
+# solution under solutions/) is its own independent repository with its
+# own .gitignore. This file exists only as a safety net in case the root
+# is ever initialized as a repository (e.g. to track the workspace file
+# itself).
+.agent-runtime/

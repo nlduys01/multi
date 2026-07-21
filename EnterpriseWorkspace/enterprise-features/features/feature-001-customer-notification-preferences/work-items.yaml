@@ -1,0 +1,57 @@
+# yaml-language-server: $schema=../../schemas/work-items.schema.json
+# Machine-readable handoff contract between the Planning Agent and the
+# per-repository Developer Agents. An orchestrator (a top-level Copilot
+# session, or CI automation) reads this file to know which repository to
+# launch a Developer Agent against, and with which scoped task list.
+#
+# Validated in CI against enterprise-features/schemas/work-items.schema.json
+# (see .github/workflows/validate-work-items.yml). A malformed handoff fails
+# fast, before any Developer Agent is dispatched.
+#
+# Task status lifecycle: planned -> in-progress -> implemented (or blocked).
+feature: feature-001-customer-notification-preferences
+status: implemented        # planned -> approved -> in-progress -> implemented
+approved_by: "tech-lead@example.com"   # set by human reviewer before dispatch
+approved_at: "2026-01-05T10:00:00Z"
+solutions:
+  CustomerApi:
+    branch: feature/001-customer-api
+    tasks:
+      - id: API-001
+        title: Create preference endpoint
+        depends_on: []
+        status: implemented
+      - id: API-002
+        title: Add preference persistence
+        depends_on: [API-001]
+        status: implemented
+      - id: API-003
+        title: Publish PreferenceChanged event
+        depends_on: [API-002]
+        status: implemented
+  NotificationService:
+    branch: feature/001-notification-service
+    tasks:
+      - id: NOTIF-001
+        title: Consume PreferenceChanged + cache
+        depends_on: []
+        status: implemented
+      - id: NOTIF-002
+        title: Filter channel at send time
+        depends_on: [NOTIF-001, API-001]
+        status: implemented
+  CustomerPortal:
+    branch: feature/001-customer-portal
+    tasks:
+      - id: PORTAL-001
+        title: Create preferences page
+        depends_on: [API-001]
+        status: implemented
+      - id: PORTAL-002
+        title: Client-side validation + optimistic UI
+        depends_on: [PORTAL-001]
+        status: implemented
+context_files:
+  - features/feature-001-customer-notification-preferences/specification.md
+  - features/feature-001-customer-notification-preferences/architecture.md
+  - features/feature-001-customer-notification-preferences/contracts.md

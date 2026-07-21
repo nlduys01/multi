@@ -1,0 +1,8 @@
+# Agent runtime / working-memory state must never be committed here.
+.agent-runtime/
+
+# Standard OS/editor noise
+.vs/
+.vscode/
+*.user
+Thumbs.db
